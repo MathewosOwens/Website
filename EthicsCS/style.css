@@ -58,6 +58,8 @@ main {
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
     margin-bottom: 40px;
+
+    align-items: start;
 }
 
 /* Individual tiles */
@@ -70,6 +72,7 @@ main {
 
     /* Makes each tile square when closed */
     min-height: 250px;
+    align-self: start;
 }
 
 /* Tile titles */
