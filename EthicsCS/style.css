@@ -249,3 +249,89 @@ main {
         padding-left: 10px;
     }
 }
+
+
+
+/* Fixed sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 190px;
+    height: 100vh;
+
+    background-color: #243447;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* Sidebar heading */
+.sidebar h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Sidebar links */
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 6px;
+    font-size: 15px;
+
+    transition: background-color 0.2s;
+}
+
+/* Hover effect */
+.sidebar a:hover {
+    background-color: #365b78;
+}
+
+/* Currently selected tab */
+.sidebar a.active {
+    background-color: #365b78;
+    border-left: 4px solid white;
+    font-weight: bold;
+}
+
+/* Leave room for sidebar */
+body {
+    padding-left: 190px;
+    scroll-behavior: smooth;
+}
+
+/* Prevent headings and tiles from hiding behind anything */
+.tile {
+    scroll-margin-top: 25px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 125px;
+        padding: 15px 8px;
+    }
+
+    .sidebar a {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .sidebar h3 {
+        font-size: 16px;
+    }
+
+    body {
+        padding-left: 125px;
+    }
+}

@@ -149,3 +149,59 @@ function showReplyForm(parent, commentIndex) {
     parent.appendChild(form);
 
 }
+
+
+// Sidebar navigation
+const sidebarLinks = document.querySelectorAll(".sidebar a");
+
+const navigationTiles = document.querySelectorAll(".tile");
+
+// Click a sidebar link
+sidebarLinks.forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        const targetId = this.getAttribute("href");
+        const targetTile = document.querySelector(targetId);
+
+        // Automatically expand the selected tile
+        if (targetTile) {
+            targetTile.classList.add("active");
+        }
+
+    });
+
+});
+
+// Highlight the tile currently being viewed
+const tileObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const tileId = entry.target.id;
+
+            sidebarLinks.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + tileId) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.1
+});
+
+// Observe each tile
+navigationTiles.forEach(tile => {
+    tileObserver.observe(tile);
+});
+
