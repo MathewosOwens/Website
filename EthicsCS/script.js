@@ -151,6 +151,7 @@ function showReplyForm(parent, commentIndex) {
 }
 
 
+
 // Sidebar navigation
 const sidebarLinks = document.querySelectorAll(".sidebar a");
 
@@ -164,10 +165,22 @@ sidebarLinks.forEach(link => {
         const targetId = this.getAttribute("href");
         const targetTile = document.querySelector(targetId);
 
-        // Automatically expand the selected tile
+        // Close ALL currently expanded tiles
+        navigationTiles.forEach(tile => {
+            tile.classList.remove("active");
+        });
+
+        // Expand ONLY the selected tile
         if (targetTile) {
             targetTile.classList.add("active");
         }
+
+        // Update the highlighted sidebar tab
+        sidebarLinks.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
 
     });
 
@@ -204,4 +217,3 @@ const tileObserver = new IntersectionObserver(entries => {
 navigationTiles.forEach(tile => {
     tileObserver.observe(tile);
 });
-
