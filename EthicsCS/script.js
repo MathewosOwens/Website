@@ -8,11 +8,14 @@ tileButtons.forEach(button => {
     button.addEventListener("click", function() {
 
         // Find the tile containing the clicked button
-        const tile = this.parentElement;
+        const tile = this.closest(".tile");
 
         // Toggle the active class
         tile.classList.toggle("active");
 
+        //update screen reader information
+        const isExpanded = tile.classList.contains("active");
+        this.setAttribute("aria-expanded", isExpanded);
     });
 
 });

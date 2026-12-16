@@ -4,6 +4,50 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+*:focus {
+    outline: none;
+}
+/* Visible keyboard focus */
+*:focus-visible {
+    outline: 3px solid #e09f3e;
+    outline-offset: 4px;
+}
+
+/* Sidebar keyboard focus */
+.sidebar a:focus-visible {
+    background-color: #365b78;
+    color: white;
+    outline: 3px solid #e09f3e;
+    outline-offset: 3px;
+}
+
+/* Tile button keyboard focus */
+.tile-title:focus-visible {
+    outline: 4px solid #e09f3e;
+    outline-offset: -4px;
+}
+
+/* Comment form keyboard focus */
+.comment-form input:focus-visible,
+.comment-form textarea:focus-visible,
+.reply-form input:focus-visible,
+.reply-form textarea:focus-visible {
+    border: 2px solid #365b78;
+    outline: 3px solid #e09f3e;
+    outline-offset: 2px;
+}
+
+/* Button keyboard focus */
+button:focus-visible {
+    outline: 3px solid #e09f3e;
+    outline-offset: 3px;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -86,6 +130,7 @@ main {
     font-size: 24px;
     font-weight: bold;
     cursor: pointer;
+    pointer-events: auto;
     transition: background-color 0.3s;
 }
 

@@ -39,7 +39,12 @@
         <section class="tiles">
 
             <div class="tile" id="tile1">
-                <button class="tile-title">Introduction</button>
+                <button class="tile-title"
+                    aria-expanded="false"
+                    aria-controls="content1">
+                    Introduction
+                </button>
+                
                 <div class="tile-content">
                     <p>
                         Our project focuses on the security and ethical implications of using AI 
@@ -53,7 +58,10 @@
             </div>
 
             <div class="tile" id="tile2">
-                <button class="tile-title">Detailed Overview</button>
+                <button class="tile-title"
+                    aria-expanded="false"
+                    aria-controls="content2">
+                    Detailed Overview</button>
                 <div class="tile-content">
                     <p>
                         Write your background information here.
@@ -62,7 +70,10 @@
             </div>
 
             <div class="tile" id="tile3">
-                <button class="tile-title">Possible Ethical Perspectives</button>
+                <button class="tile-title"
+                    aria-expanded="false"
+                    aria-controls="content3">
+                    Possible Ethical Perspectives</button>
                 <div class="tile-content">
                     <p>
                       As we evaluate the use of ChatGPT and Gemini for mental health support, we will consider three possible scenarios.
@@ -83,7 +94,12 @@
             </div>
 
             <div class="tile" id="tile3">
-                <button class="tile-title">Discussion Board</button>
+                <button class="tile-title"
+                   aria-expanded="false"
+                    aria-controls="content3">
+                    
+                    
+                    Discussion Board</button>
                 <div class="tile-content">
                     <p>
                        <p> 1. Who is responsible if an AI chatbot gives harmful suggestions to a human and the human acts upon those suggestions?</p>
@@ -100,20 +116,26 @@
             </div>
 
             <div class="tile" id="tile4">
-                <button class="tile-title">Discussion Board</button>
+                <button class="tile-title" 
+                aria-expanded="false" 
+                aria-controls="content4">
+                Discussion Board
+                </button>
+
                 <div class="tile-content">
                     <h2>Discussion</h2>
                     <p>Share your thoughts and respond to other users.</p>
 
                  <!-- New comment form -->
                     <div class="comment-form">
+                        <label for="username">Your Name:</label>
                     <input
                         type="text"
                         id="username"
                         placeholder="Your name"
                         aria-label="Your name"
-            >
-
+                    >
+                    <label for="commentInput">Your Comment:</label>
                     <textarea
                         id="commentInput"
                         placeholder="Write your comment here..."
