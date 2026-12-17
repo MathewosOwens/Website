@@ -10,6 +10,21 @@ tileButtons.forEach(button => {
         // Find the tile containing the clicked button
         const tile = this.closest(".tile");
 
+        //check whether the selected tile is already expanded
+        const isAlreadyOpen=tile.classList.contains("active");
+
+         navigationTiles.forEach(otherTile => {
+
+            otherTile.classList.remove("active");
+
+            const otherButton = otherTile.querySelector(".tile-title");
+
+            if (otherButton) {
+                otherButton.setAttribute("aria-expanded", "false");
+            }
+
+        });
+        
         // Toggle the active class
         tile.classList.toggle("active");
 
