@@ -171,11 +171,22 @@ sidebarLinks.forEach(link => {
         // Close ALL currently expanded tiles
         navigationTiles.forEach(tile => {
             tile.classList.remove("active");
+
+            const button = tile.querySelector(".tile-title");
+
+            if (button) {
+                button.setAttribute("aria-expanded", "false");
+            }
         });
 
         // Expand ONLY the selected tile
         if (targetTile) {
             targetTile.classList.add("active");
+            const button = targetTile.querySelector(".tile-title");
+
+            if (button) {
+                button.setAttribute("aria-expanded", "true");
+            }
         }
 
         // Update the highlighted sidebar tab
@@ -189,34 +200,51 @@ sidebarLinks.forEach(link => {
 
 });
 
-// Highlight the tile currently being viewed
-const tileObserver = new IntersectionObserver(entries => {
+// Highlight the tile closest to the top of the viewport
+function updateActiveNavigation() {
 
-    entries.forEach(entry => {
+    let closestTile = null;
+    let smallestDistance = Infinity;
 
-        if (entry.isIntersecting) {
+    navigationTiles.forEach(tile => {
 
-            const tileId = entry.target.id;
+        const rect = tile.getBoundingClientRect();
 
-            sidebarLinks.forEach(link => {
+        // Ignore tiles that are completely outside the viewport
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+            return;
+        }
 
-                link.classList.remove("active");
+        // Find the tile closest to the top of the viewport
+        const distance = Math.abs(rect.top - 150);
 
-                if (link.getAttribute("href") === "#" + tileId) {
-                    link.classList.add("active");
-                }
-
-            });
-
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            closestTile = tile;
         }
 
     });
 
-}, {
-    threshold: 0.1
-});
+    if (closestTile) {
 
-// Observe each tile
-navigationTiles.forEach(tile => {
-    tileObserver.observe(tile);
-});
+        const tileId = closestTile.id;
+
+        sidebarLinks.forEach(link => {
+
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + tileId
+            );
+
+        });
+
+    }
+
+}
+
+// Update navigation when scrolling
+window.addEventListener("scroll", updateActiveNavigation);
+
+// Update navigation when the page loads
+window.addEventListener("load", updateActiveNavigation);
+
